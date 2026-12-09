@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM eclipse-temurin:21.0.13.1_2-jdk-jammy AS wiremock-docker-easy-extensions_builder
+FROM --platform=$BUILDPLATFORM eclipse-temurin:25.0.5.1_2-jdk-jammy AS wiremock-docker-easy-extensions_builder
 WORKDIR /builder
 
 # Build files first: the Gradle distribution and dependencies stay in a cached layer until these change
