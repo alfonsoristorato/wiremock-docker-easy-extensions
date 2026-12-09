@@ -230,8 +230,7 @@ This section is for those who wish to build the `wiremock-docker-easy-extensions
 ### Prerequisites
 
 - Docker
-- Java 21
-- Gradle
+- JDK 17 or newer (CI uses 25)
 
 ### Building the Tool
 
