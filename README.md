@@ -288,12 +288,14 @@ usage with extensions.
 
 ### Included Extensions
 
-There are three example extensions in `examples/extensions`:
+There are four example extensions in `examples/extensions`:
 
 - `ResponseTransformerExtensionNoDependenciesJava.java`: A simple transformer in Java.
 - `ResponseTransformerExtensionNoDependenciesKotlin.kt`: A simple transformer in Kotlin.
 - `ResponseTransformerExtensionWithDependenciesKotlin.kt`: A Kotlin transformer that uses an external dependency (
   `org.apache.commons:commons-lang3`).
+- `ResponseTransformerExtensionWithHelperJava.java`: A Java transformer that uses a helper class from another file
+  (`ResponseMessage.java`, a Java `record`), which is listed under `helper-source-files` rather than `source-files`.
 
 ### Configuration (`wdee-config.yaml`)
 
@@ -301,11 +303,13 @@ The example config file is set up to:
 
 - Read the source files from the `extensions` directory.
 - Include the `commons-lang3` dependency.
+- Compile `ResponseMessage.java` as a helper class, without registering it with WireMock.
 
 ### Mappings
 
-The [examples/mappings/requests.json](examples/mappings/requests.json) file defines three stub mappings.
-Each mapping targets a specific URL and uses one of the custom response transformers. For example:
+The [examples/mappings/requests.json](examples/mappings/requests.json) file defines five stub mappings.
+Four of them target a specific URL and use one of the custom response transformers, while `noExtension` serves a
+plain file. For example:
 
 ```json
 {

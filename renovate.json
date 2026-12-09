@@ -17,6 +17,14 @@
       "description": "Keep the WireMock library and images in step",
       "matchPackageNames": ["wiremock/wiremock", "org.wiremock:wiremock"],
       "groupName": "wiremock"
+    },
+    {
+      "description": "The JDK in the final image compiles the extensions, so its major version must match the Java version of the WireMock base image (17): bump it together with WireMock, not on its own",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["eclipse-temurin"],
+      "matchCurrentValue": "/^17-/",
+      "matchUpdateTypes": ["major"],
+      "enabled": false
     }
   ]
 }
