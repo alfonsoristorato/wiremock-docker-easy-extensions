@@ -57,6 +57,15 @@ kotlin {
     }
 }
 
+tasks.compileTestKotlin {
+    // TODO Kotlin 2.5.0 flags vars assigned inside Kotest spec lambdas as never reassigned (KT-90674),
+    // remove once fixed
+    compilerOptions.freeCompilerArgs.addAll(
+        "-Xwarning-level=CAN_BE_VAL:disabled",
+        "-Xwarning-level=CAN_BE_VAL_LATEINIT:disabled",
+    )
+}
+
 java.sourceCompatibility = JavaVersion.VERSION_17
 java.targetCompatibility = JavaVersion.VERSION_17
 kotlin.compilerOptions.jvmTarget = JvmTarget.JVM_17
