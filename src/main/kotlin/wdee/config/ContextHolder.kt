@@ -13,6 +13,8 @@ object ContextHolder {
             private set
         lateinit var sourceFiles: List<String>
             private set
+        lateinit var helperSourceFiles: List<String>
+            private set
         lateinit var dependencies: List<String>
             private set
 
@@ -23,6 +25,7 @@ object ContextHolder {
                     else -> "$configDir/${config.sourceFilesLocation}"
                 }
             sourceFiles = config.sourceFiles
+            helperSourceFiles = config.helperSourceFiles ?: emptyList()
             dependencies = config.dependencies ?: emptyList()
         }
     }

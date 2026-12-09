@@ -55,37 +55,8 @@ class ExtensionBuilder(
      * @param buildDir The directory where the build will be performed.
      */
     private fun copySourceFilesAndGenerateServiceDiscoveryFiles(buildDir: Path) {
-        val fileNames = mutableListOf<String>()
-        ContextHolder.SourceFilesConfig.sourceFiles.forEach { file ->
-
-            val fqn = file.substringBeforeLast('.')
-            val packageAsPath = fqn.substringBeforeLast('.').replace('.', '/')
-            val fileName = file.substringAfterLast(fqn.substringBeforeLast('.') + ".")
-
-            val sourcePath = Path.of(ContextHolder.SourceFilesConfig.sourceFilesLocation, fileName)
-
-            ContextHolder.projectRoot
-                .toPath()
-                .resolve(sourcePath)
-                .takeIf {
-                    Files.exists(it)
-                }?.let { originalFile ->
-                    val destination =
-                        buildDir.resolve(
-                            "${ResourceUtils.resolveSourceSetPath(originalFile.toFile())}/$packageAsPath/$fileName",
-                        )
-                    destination.parent.createDirectories()
-                    Files.copy(originalFile, destination, StandardCopyOption.REPLACE_EXISTING)
-                    fileNames.add(fqn)
-                    PrintUtils.printlnWithIcon(
-                        icon = PrintUtils.Icon.GREEN_CHECK,
-                        message = "Copied source file: $sourcePath",
-                    )
-                } ?: PrintUtils.printlnWithIcon(
-                icon = PrintUtils.Icon.WARNING,
-                message = "Source file not found and will be skipped: $sourcePath",
-            )
-        }
+        ContextHolder.SourceFilesConfig.helperSourceFiles.forEach { copySourceFile(it, buildDir) }
+        val fileNames = ContextHolder.SourceFilesConfig.sourceFiles.mapNotNull { copySourceFile(it, buildDir) }
 
         takeIf { fileNames.isNotEmpty() }
             ?.let {
@@ -103,6 +74,44 @@ class ExtensionBuilder(
                 icon = PrintUtils.Icon.WARNING,
                 message = "No extension classes provided, skipping service discovery file generation",
             )
+    }
+
+    /**
+     * Copies a source file, given as a fully qualified name plus extension (e.g. `com.example.MyClass.kt`, or
+     * `MyClass.kt` for the default package), into the build directory under its package path.
+     *
+     * @return the fully qualified class name if the file was found and copied, null otherwise
+     */
+    private fun copySourceFile(
+        file: String,
+        buildDir: Path,
+    ): String? {
+        val fqn = file.substringBeforeLast('.')
+        val packageAsPath = fqn.substringBeforeLast('.', missingDelimiterValue = "").replace('.', '/')
+        val fileName = "${fqn.substringAfterLast('.')}.${file.substringAfterLast('.')}"
+
+        val sourcePath = Path.of(ContextHolder.SourceFilesConfig.sourceFilesLocation, fileName)
+        val originalFile = ContextHolder.projectRoot.toPath().resolve(sourcePath)
+
+        if (!Files.exists(originalFile)) {
+            PrintUtils.printlnWithIcon(
+                icon = PrintUtils.Icon.WARNING,
+                message = "Source file not found and will be skipped: $sourcePath",
+            )
+            return null
+        }
+        val destination =
+            buildDir
+                .resolve(ResourceUtils.resolveSourceSetPath(originalFile.toFile()))
+                .resolve(packageAsPath)
+                .resolve(fileName)
+        destination.parent.createDirectories()
+        Files.copy(originalFile, destination, StandardCopyOption.REPLACE_EXISTING)
+        PrintUtils.printlnWithIcon(
+            icon = PrintUtils.Icon.GREEN_CHECK,
+            message = "Copied source file: $sourcePath",
+        )
+        return fqn
     }
 
     /**

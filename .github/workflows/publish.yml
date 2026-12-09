@@ -6,7 +6,7 @@ on:
       event_name:
         required: true
         type: string
-      upload_url:
+      tag_name:
         required: false
         type: string
 
@@ -33,14 +33,9 @@ jobs:
         run: ./gradlew shadowJar
 
       - name: Upload Release Asset
-        uses: actions/upload-release-asset@v1
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          upload_url: ${{ inputs.upload_url }}
-          asset_path: ./build/libs/wiremock-docker-easy-extensions.jar
-          asset_name: wiremock-docker-easy-extensions.jar
-          asset_content_type: application/java-archive
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ inputs.tag_name }}" ./build/libs/wiremock-docker-easy-extensions.jar
 
   publish-docker:
     runs-on: ubuntu-latest
@@ -70,13 +65,18 @@ jobs:
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
             type=semver,pattern={{major}}
-            type=sha
             type=raw,value=latest,enable=${{ github.event_name == 'release' && github.event.release.prerelease == false }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v7
         with:
           context: .
+          platforms: linux/amd64,linux/arm64
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

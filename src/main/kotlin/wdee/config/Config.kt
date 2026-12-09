@@ -7,6 +7,7 @@ import kotlinx.serialization.Serializable
 data class Config(
     @SerialName("source-files-location") val sourceFilesLocation: String,
     @SerialName("source-files") val sourceFiles: List<String>,
+    @SerialName("helper-source-files") val helperSourceFiles: List<String>? = null,
     val dependencies: List<String>?,
     @SerialName("jar-run-config") val jarRunConfig: JarRunConfig = JarRunConfig(),
 )

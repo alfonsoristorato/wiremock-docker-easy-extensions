@@ -2,5 +2,21 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "WireMock image used by the CLI run command",
+      "managerFilePatterns": ["/^src/main/kotlin/wdee/docker/DockerRunner\\.kt$/"],
+      "matchStrings": ["\"(?<depName>wiremock/wiremock):(?<currentValue>[^\"]+)\""],
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Keep the WireMock library and images in step",
+      "matchPackageNames": ["wiremock/wiremock", "org.wiremock:wiremock"],
+      "groupName": "wiremock"
+    }
   ]
 }

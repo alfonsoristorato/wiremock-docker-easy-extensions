@@ -22,6 +22,7 @@ class ConfigReaderTest :
             ContextHolder.projectRoot shouldBe File(".").canonicalFile
             ContextHolder.SourceFilesConfig.sourceFilesLocation shouldEndWith "src/main/kotlin"
             ContextHolder.SourceFilesConfig.sourceFiles shouldBe listOf("File1.kt", "File2.java")
+            ContextHolder.SourceFilesConfig.helperSourceFiles shouldBe listOf("File3.kt")
             ContextHolder.SourceFilesConfig.dependencies shouldBe listOf("org.apache.commons:commons-lang3:3.18.0")
             ContextHolder.JarRunConfig.dockerContainerName shouldBe DEFAULT_DOCKER_CONTAINER_NAME
             ContextHolder.JarRunConfig.dockerPort shouldBe DEFAULT_DOCKER_PORT
@@ -80,6 +81,7 @@ class ConfigReaderTest :
 
             ContextHolder.SourceFilesConfig.sourceFilesLocation shouldEndWith "src/main/kotlin"
             ContextHolder.SourceFilesConfig.sourceFiles shouldBe listOf("File1.kt")
+            ContextHolder.SourceFilesConfig.helperSourceFiles shouldBe emptyList()
             ContextHolder.SourceFilesConfig.dependencies shouldBe listOf("org.apache.commons:commons-lang3:3.18.0")
         }
 
