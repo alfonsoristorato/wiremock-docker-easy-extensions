@@ -32,11 +32,11 @@ with them, along with the necessary mappings and files.
 When using the `WireMock` Docker image, adding custom extensions requires you to:
 
 - Package your extension(s) as a JAR, ensuring all dependencies are included.
-- Ensure the JAR is built to run with Java 11, as the base WireMock image uses a JRE 11.
+- Ensure the JAR is built to run with Java 17, as the base WireMock image uses a JRE 17.
 - Place the JAR in the correct location and configure WireMock to load it.
 
 This project automates these steps by dynamically generating a dedicated Gradle project, building the extensions to
-target JVM 11, and packaging them into a single JAR that is then fed to a running WireMock instance.
+target JVM 17, and packaging them into a single JAR that is then fed to a running WireMock instance.
 
 ### WireMock Extensions Docs
 
@@ -52,7 +52,7 @@ The tool follows these steps:
 1. Reads a `wdee-config.yaml` file.
 2. Dynamically creates a temporary Gradle project.
 3. Copies your extension source code into this new project.
-4. Generates a `build.gradle.kts` file configured to target JVM 11 and include any specified dependencies.
+4. Generates a `build.gradle.kts` file configured to target JVM 17 and include any specified dependencies.
 5. Builds this project to produce a single JAR containing your extensions, their dependencies and a Java ServiceLoader
    as WireMock requires this to discover extension classes.
 6. Starts WireMock, automatically loading the newly created JAR.
@@ -86,9 +86,16 @@ aDirectory/
 source-files-location: extensions
 
 # (Required - cannot be empty) A list of fully qualified class names of the extensions to be included in the JAR.
+# Every class listed here is registered with WireMock, so each one must implement a WireMock `Extension`.
+# Classes in the default package are listed by their file name only, e.g. `AJavaClass.java`.
 source-files:
   - your.package.package1.AJavaClass.java
   - your.package.package2.AKotlinClass.kt
+
+# (Optional - can be empty) Fully qualified names of other classes the extensions use (helpers, models, ...).
+# They are compiled into the JAR but not registered with WireMock. Defaults to an empty list.
+helper-source-files:
+  - your.package.helpers.AHelperClass.kt
 
 # (Required - can be empty) A list of dependencies required to run the classes.
 dependencies:
@@ -109,16 +116,9 @@ jar-run-config:
 ### Extension Language and Compatibility
 
 - **Supported Languages**: Extensions can be written in either **Java** or **Kotlin**.
-- **Java 11 Compatibility**: The provided source code must be compatible with Java 11. The builder tool compiles the
-  code to target the JVM 11 runtime, which is used by the official WireMock Docker image. This means that language
+- **Java 17 Compatibility**: The provided source code must be compatible with Java 17. The builder tool compiles the
+  code to target the JVM 17 runtime, which is used by the official WireMock Docker image. This means that language
   features from newer Java versions are not supported.
-- **Example of an Incompatible Feature**: Using Java's `record` keyword will cause the build to fail, as it was
-  introduced after Java 11.
-
-  ```java
-  // This will fail to compile
-  public record User(String name, int age) {}
-  ```
 
 ---
 
@@ -138,6 +138,8 @@ The following tags are available:
 - `X.Y` (e.g., `1.0`): The latest release within a minor version range.
 - `X` (e.g., `1`): The latest release within a major version range.
 - `main`: The latest build from the `main` branch. This is a development version and may be unstable.
+
+Images are published for `linux/amd64` and `linux/arm64`.
 
 ### Usage
 
@@ -188,6 +190,9 @@ that spins up), the executable JAR is available for download from the
 project's [GitHub Releases page](https://github.com/alfonsoristorato/wiremock-docker-easy-extensions/releases).
 
 This method is useful for local testing or for integrating the tool into custom scripts.
+
+It requires a JDK 17 or newer, used both to run the tool and to compile the extensions, and Docker for the `run`
+command.
 
 ### Usage
 

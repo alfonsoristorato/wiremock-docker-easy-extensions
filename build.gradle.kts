@@ -22,7 +22,6 @@ dependencies {
 
     // YAML parsing
     implementation(libs.kaml)
-    implementation(libs.kotlinx.serialization.json)
 
     // Testing
     testImplementation(libs.bundles.kotest)
@@ -58,9 +57,9 @@ kotlin {
     }
 }
 
-java.sourceCompatibility = JavaVersion.VERSION_11
-java.targetCompatibility = JavaVersion.VERSION_11
-kotlin.compilerOptions.jvmTarget = JvmTarget.JVM_11
+java.sourceCompatibility = JavaVersion.VERSION_17
+java.targetCompatibility = JavaVersion.VERSION_17
+kotlin.compilerOptions.jvmTarget = JvmTarget.JVM_17
 
 tasks.shadowJar {
     enableAutoRelocation = true

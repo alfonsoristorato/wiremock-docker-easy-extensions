@@ -42,5 +42,9 @@ jobs:
       - name: Create dockerImage for e2e tests
         run: ./gradlew buildDockerImageForE2ETests
 
+      # `build` runs ktlintFormat, so check formatting first to fail on unformatted code instead of fixing it silently
+      - name: Check formatting
+        run: ./gradlew ktlintCheck
+
       - name: Build and Test with Gradle
         run: ./gradlew build
