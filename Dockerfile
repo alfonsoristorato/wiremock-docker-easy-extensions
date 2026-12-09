@@ -1,8 +1,12 @@
 FROM --platform=$BUILDPLATFORM eclipse-temurin:21.0.13.1_2-jdk-jammy AS wiremock-docker-easy-extensions_builder
 WORKDIR /builder
 
-COPY . .
+# Build files first: the Gradle distribution and dependencies stay in a cached layer until these change
+COPY gradlew settings.gradle.kts build.gradle.kts gradle.properties ./
+COPY gradle gradle
+RUN ./gradlew dependencies --no-daemon -q > /dev/null
 
+COPY . .
 RUN ./gradlew shadowJar --no-daemon
 
 FROM wiremock/wiremock:3.13.2
