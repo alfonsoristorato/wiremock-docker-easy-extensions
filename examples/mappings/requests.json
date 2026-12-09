@@ -11,7 +11,7 @@
           "ResponseTransformerExtensionNoDependenciesKotlin"
         ],
         "headers": {
-          "Content-Type": "application/json"
+          "Content-Type": "text/plain"
         }
       }
     },
@@ -26,7 +26,7 @@
           "ResponseTransformerExtensionNoDependenciesJava"
         ],
         "headers": {
-          "Content-Type": "application/json"
+          "Content-Type": "text/plain"
         }
       }
     },
@@ -41,7 +41,22 @@
           "ResponseTransformerExtensionWithDependenciesKotlin"
         ],
         "headers": {
-          "Content-Type": "application/json"
+          "Content-Type": "text/plain"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "urlPath": "/ResponseTransformerExtensionWithHelperJava"
+      },
+      "response": {
+        "status": 200,
+        "transformers": [
+          "ResponseTransformerExtensionWithHelperJava"
+        ],
+        "headers": {
+          "Content-Type": "text/plain"
         }
       }
     },
@@ -54,7 +69,7 @@
         "status": 200,
         "bodyFileName": "noExtension.txt",
         "headers": {
-          "Content-Type": "application/json"
+          "Content-Type": "text/plain"
         }
       }
     }

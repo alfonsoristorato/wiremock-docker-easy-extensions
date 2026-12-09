@@ -88,6 +88,10 @@ class E2eJarBuild :
             HttpUtils.get(endpoint("/ResponseTransformerExtensionWithDependenciesKotlin")) shouldBe
                 "Response from ResponseTransformerExtensionWithDependenciesKotlin using StringUtils from Apache Commons Lang3"
         }
+        test("Java transformer with a record helper class") {
+            HttpUtils.get(endpoint("/ResponseTransformerExtensionWithHelperJava")) shouldBe
+                "Response from ResponseTransformerExtensionWithHelperJava using a Java record helper"
+        }
         test("No Extension stub") {
             HttpUtils.get(endpoint("/noExtension")) shouldBe
                 "No Extension"

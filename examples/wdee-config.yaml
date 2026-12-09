@@ -4,6 +4,10 @@ source-files:
   - wdee.examples.ResponseTransformerExtensionNoDependenciesJava.java
   - wdee.examples.ResponseTransformerExtensionNoDependenciesKotlin.kt
   - wdee.examples.ResponseTransformerExtensionWithDependenciesKotlin.kt
+  - wdee.examples.ResponseTransformerExtensionWithHelperJava.java
+
+helper-source-files:
+  - wdee.examples.helpers.ResponseMessage.java
 
 dependencies:
   - org.apache.commons:commons-lang3:3.18.0
