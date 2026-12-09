@@ -25,10 +25,11 @@ To create a new release:
 5.  **Publish the release**. If it's a stable release, make sure the "This is a pre-release" checkbox is unchecked.
 
 Once the release is published, the "Build, Scan and Publish" workflow will automatically trigger. It will:
-- Run the CodeQL security scan.
-- If the scan passes, it will build the Docker image.
+- Run the tests (the CodeQL security scan is currently disabled, see `ci.yml`).
+- If the tests pass, it will build the Docker image for `linux/amd64` and `linux/arm64`.
 - Tag the image with the version number (e.g., `1.0.0`, `1.2`, `1`).
 - If it was a full release (not a pre-release), it will also tag the image as `latest`.
 - Push the tagged image to GHCR.
+- Build the CLI JAR and attach it to the release.
 
 Thank you for helping to improve `wiremock-docker-easy-extensions`!

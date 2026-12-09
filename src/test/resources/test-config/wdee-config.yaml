@@ -4,6 +4,9 @@ source-files:
   - File1.kt
   - File2.java
 
+helper-source-files:
+  - File3.kt
+
 dependencies:
   - org.apache.commons:commons-lang3:3.18.0
 
