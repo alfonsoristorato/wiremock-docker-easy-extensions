@@ -4,8 +4,7 @@
 gradle-ktlint                   = "15.0.0"
 kaml                            = "0.104.0"
 kotest                          = "6.2.7"
-kotlin                          = "2.4.21"
-kotlinx-serialization-json      = "1.13.0"
+kotlin                          = "2.5.0"
 kover                           = "0.9.11"
 mockk                           = "1.14.13"
 shadow-jar                      = "9.1.0"
@@ -19,8 +18,7 @@ kaml                            = { module = "com.charleskorn.kaml:kaml", versio
 kotest-assertions-core          = { module = "io.kotest:kotest-assertions-core", version.ref = "kotest" }
 kotest-assertions-table         = { module = "io.kotest:kotest-assertions-table", version.ref = "kotest" }
 kotest-runner-junit5            = { module = "io.kotest:kotest-runner-junit5", version.ref = "kotest" }
-kotlin-stdlib                   = { module = "org.jetbrains.kotlin:kotlin-stdlib" }
-kotlinx-serialization-json      = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization-json" }
+kotlin-stdlib                   = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
 mockk                           = { module = "io.mockk:mockk", version.ref = "mockk" }
 testcontainers                  = { module = "org.testcontainers:testcontainers", version.ref = "testcontainers" }
 # Gradle generator

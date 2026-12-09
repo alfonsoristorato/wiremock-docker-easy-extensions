@@ -22,7 +22,6 @@ dependencies {
 
     // YAML parsing
     implementation(libs.kaml)
-    implementation(libs.kotlinx.serialization.json)
 
     // Testing
     testImplementation(libs.bundles.kotest)
@@ -58,9 +57,18 @@ kotlin {
     }
 }
 
-java.sourceCompatibility = JavaVersion.VERSION_11
-java.targetCompatibility = JavaVersion.VERSION_11
-kotlin.compilerOptions.jvmTarget = JvmTarget.JVM_11
+tasks.compileTestKotlin {
+    // TODO Kotlin 2.5.0 flags vars assigned inside Kotest spec lambdas as never reassigned (KT-90674),
+    // remove once fixed
+    compilerOptions.freeCompilerArgs.addAll(
+        "-Xwarning-level=CAN_BE_VAL:disabled",
+        "-Xwarning-level=CAN_BE_VAL_LATEINIT:disabled",
+    )
+}
+
+java.sourceCompatibility = JavaVersion.VERSION_17
+java.targetCompatibility = JavaVersion.VERSION_17
+kotlin.compilerOptions.jvmTarget = JvmTarget.JVM_17
 
 tasks.shadowJar {
     enableAutoRelocation = true

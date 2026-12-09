@@ -67,7 +67,6 @@ class DockerRunner(
                         icon = PrintUtils.Icon.ERROR,
                         message = "Failed to remove WireMock container: ${it.message}",
                     )
-                    throw RuntimeException("Failed to remove WireMock container", it)
                 }
             },
         )
@@ -84,6 +83,10 @@ class DockerRunner(
                 .inheritIO()
                 .start()
                 .waitFor()
+                .also { exitCode ->
+                    // codes above 128 mean the container was stopped by a signal (e.g. Ctrl-C), which is a normal exit
+                    check(exitCode == 0 || exitCode > 128) { "docker run exited with code $exitCode" }
+                }
         }.onFailure {
             PrintUtils.printlnWithIcon(
                 icon = PrintUtils.Icon.ERROR,

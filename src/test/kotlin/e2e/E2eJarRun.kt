@@ -24,6 +24,7 @@ class E2eJarRun :
 
         fun stopContainer() {
             runCatching { processBuilder.command(listOf("docker", "stop", containerName)).start().waitFor() }
+                .onFailure { println("Failed to stop container $containerName: ${it.message}") }
         }
 
         beforeSpec {

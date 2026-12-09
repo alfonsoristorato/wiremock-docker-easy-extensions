@@ -135,6 +135,57 @@ class DockerRunnerTest :
             }
         }
 
+        "runWiremockContainer should fail when docker run exits with an error code" {
+            TestUtils.mockContextHolder()
+
+            every { process.waitFor() } returns 0 andThen 125
+
+            val output =
+                captureStandardOut {
+                    shouldThrowAny {
+                        dockerRunner.runWiremockContainer()
+                    }.apply {
+                        message shouldBe "Failed to start WireMock container"
+                        cause?.message shouldBe "docker run exited with code 125"
+                    }
+                }
+            output shouldContain "Failed to start WireMock container: docker run exited with code 125"
+
+            verifySequence {
+                runtime.addShutdownHook(any())
+                processBuilder.command(any<List<String>>())
+                processBuilder.start()
+                process.waitFor()
+                processBuilder.command(any<List<String>>())
+                processBuilder.directory(any())
+                processBuilder.inheritIO()
+                processBuilder.start()
+                process.waitFor()
+            }
+        }
+
+        "runWiremockContainer should not fail when the container is stopped by a signal" {
+            TestUtils.mockContextHolder()
+
+            every { process.waitFor() } returns 0 andThen 130
+
+            captureStandardOut {
+                dockerRunner.runWiremockContainer()
+            } shouldContain "Starting WireMock container '$DEFAULT_DOCKER_CONTAINER_NAME'..."
+
+            verifySequence {
+                runtime.addShutdownHook(any())
+                processBuilder.command(any<List<String>>())
+                processBuilder.start()
+                process.waitFor()
+                processBuilder.command(any<List<String>>())
+                processBuilder.directory(any())
+                processBuilder.inheritIO()
+                processBuilder.start()
+                process.waitFor()
+            }
+        }
+
         """runWiremockContainer should handle exceptions thrown during previous container 
             stop gracefully and not attempt to start new container""" {
             TestUtils.mockContextHolder()
@@ -214,12 +265,7 @@ class DockerRunnerTest :
             } shouldContain "Starting WireMock container '$DEFAULT_DOCKER_CONTAINER_NAME'..."
 
             captureStandardOut {
-                shouldThrowAny {
-                    hookSlot.captured.run()
-                }.apply {
-                    message shouldBe "Failed to remove WireMock container"
-                    cause shouldBe RuntimeException("An Exception during stop")
-                }
+                hookSlot.captured.run()
             } shouldContain "Failed to remove WireMock container: An Exception during stop"
 
             verifySequence {

@@ -4,6 +4,7 @@ import io.kotest.core.spec.style.StringSpec
 import io.kotest.data.row
 import io.kotest.datatest.withData
 import io.kotest.engine.spec.tempdir
+import io.kotest.matchers.collections.shouldContainExactlyInAnyOrder
 import io.kotest.matchers.shouldBe
 import io.mockk.clearAllMocks
 import io.mockk.every
@@ -75,6 +76,52 @@ class ExtensionBuilderTest :
             val result = extensionBuilder.build()
 
             result shouldBe true
+        }
+
+        "build should copy helper and default package files, registering only extensions in the Service Loader" {
+            TestUtils.mockContextHolder(
+                projectRoot = tempDir,
+                sourceFilesLocation = "",
+                sourceFiles = listOf("com.example.MyExtension.kt", "DefaultPackageExtension.java"),
+                helperSourceFiles = listOf("com.example.helpers.MyHelper.kt"),
+            )
+            generateRequiredFiles(libsVersionFilePresent = true, sourceFilePresent = true, gradleWrapperPresent = true)
+            File(tempDir, "DefaultPackageExtension.java").writeText("")
+            File(tempDir, "MyHelper.kt").writeText("")
+
+            val buildDir = File(tempDir, ".extensions-builder")
+            var serviceLoaderContent = ""
+            var copiedFiles = emptyList<String>()
+            val mockProcess = mockk<Process>(relaxed = true)
+            every { processBuilder.command(any<List<String>>()) } returns processBuilder
+            every { processBuilder.directory(any()) } returns processBuilder
+            every { processBuilder.inheritIO() } returns processBuilder
+            every { processBuilder.start() } answers {
+                serviceLoaderContent =
+                    buildDir
+                        .resolve("src/main/resources/META-INF/services/com.github.tomakehurst.wiremock.extension.Extension")
+                        .readText()
+                copiedFiles =
+                    buildDir
+                        .resolve("src/main")
+                        .walk()
+                        .filter { it.extension in listOf("kt", "java") }
+                        .map { it.relativeTo(buildDir).invariantSeparatorsPath }
+                        .toList()
+                simulateFinalJarCreation(tempDir)
+                mockProcess
+            }
+            every { mockProcess.waitFor() } returns 0
+
+            extensionBuilder.build() shouldBe true
+
+            serviceLoaderContent shouldBe "com.example.MyExtension\nDefaultPackageExtension"
+            copiedFiles shouldContainExactlyInAnyOrder
+                listOf(
+                    "src/main/kotlin/com/example/MyExtension.kt",
+                    "src/main/kotlin/com/example/helpers/MyHelper.kt",
+                    "src/main/java/DefaultPackageExtension.java",
+                )
         }
 
         "build should fail when gradle build process fails" {

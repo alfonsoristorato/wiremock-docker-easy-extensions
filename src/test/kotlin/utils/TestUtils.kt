@@ -30,6 +30,7 @@ object TestUtils {
         projectRoot: File = File(".").canonicalFile,
         sourceFilesLocation: String = "src/main/kotlin",
         sourceFiles: List<String> = emptyList(),
+        helperSourceFiles: List<String> = emptyList(),
         dependencies: List<String> = emptyList(),
         dockerContainerName: String = DEFAULT_DOCKER_CONTAINER_NAME,
         dockerPort: String = DEFAULT_DOCKER_PORT,
@@ -51,6 +52,7 @@ object TestUtils {
         every { ContextHolder.SourceFilesConfig.init(any()) } just Runs
         every { ContextHolder.SourceFilesConfig.sourceFilesLocation } returns sourceFilesLocation
         every { ContextHolder.SourceFilesConfig.sourceFiles } returns sourceFiles
+        every { ContextHolder.SourceFilesConfig.helperSourceFiles } returns helperSourceFiles
         every { ContextHolder.SourceFilesConfig.dependencies } returns dependencies
 
         every { ContextHolder.JarRunConfig.init(any()) } just Runs

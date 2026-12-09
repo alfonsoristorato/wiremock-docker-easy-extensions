@@ -13,7 +13,7 @@ jobs:
     permissions:
       contents: read
 
-#codeQl does not support kotlin 2.3 yet https://github.com/github/codeql/issues/20661
+#TODO codeQl supports up to kotlin 2.4.x, re-enable once it supports 2.5
 #  call_codeql_analysis:
 #    name: CodeQL Analysis
 #    needs: call_test
@@ -33,7 +33,7 @@ jobs:
     uses: ./.github/workflows/publish.yml
     with:
       event_name: ${{ github.event_name }}
-      upload_url: ${{ github.event.release.upload_url }}
+      tag_name: ${{ github.event.release.tag_name }}
     permissions:
       contents: write
       packages: write
