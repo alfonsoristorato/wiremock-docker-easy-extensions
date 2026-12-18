@@ -47,7 +47,7 @@ class DockerRunner(
                 "$dockerFilesPath:/home/wiremock/__files",
                 "-v",
                 "$extensionsJarPath:/var/wiremock/extensions/",
-                "wiremock/wiremock:3.13.2",
+                "wiremock/wiremock:3.13.3",
             ) + ContextHolder.JarRunConfig.wiremockClOptions
 
         runTime.addShutdownHook(

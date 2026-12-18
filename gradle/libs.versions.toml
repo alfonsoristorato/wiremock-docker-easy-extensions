@@ -10,7 +10,7 @@ mockk                           = "1.14.13"
 shadow-jar                      = "9.6.1"
 testcontainers                  = "2.0.5"
 # Gradle generator
-wiremock                        = "3.13.2"
+wiremock                        = "3.13.3"
 
 [libraries]
 #Main project
