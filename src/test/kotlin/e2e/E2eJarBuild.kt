@@ -9,6 +9,7 @@ import org.testcontainers.utility.DockerImageName
 import org.testcontainers.utility.MountableFile
 import utils.HttpUtils
 import utils.TestUtils
+import wdee.docker.WIREMOCK_DOCKER_IMAGE
 import java.io.File
 import kotlin.time.Duration.Companion.seconds
 
@@ -49,7 +50,7 @@ class E2eJarBuild :
             val extensionJar = locateBuiltExtensionJar()
 
             wiremockContainer =
-                GenericContainer(DockerImageName.parse("wiremock/wiremock:3.13.2"))
+                GenericContainer(DockerImageName.parse(WIREMOCK_DOCKER_IMAGE))
                     .withExposedPorts(port)
                     .withCopyFileToContainer(MountableFile.forHostPath(wiremockMappingsDir.absolutePath), "/home/wiremock/mappings")
                     .withCopyFileToContainer(MountableFile.forHostPath(wiremockFilesDir.absolutePath), "/home/wiremock/__files")
