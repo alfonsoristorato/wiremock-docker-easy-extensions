@@ -9,7 +9,7 @@ RUN ./gradlew dependencies --no-daemon -q > /dev/null
 COPY . .
 RUN ./gradlew shadowJar --no-daemon
 
-FROM wiremock/wiremock:3.13.2
+FROM wiremock/wiremock:3.13.3
 # The base image only ships a JRE: a JDK matching its Java version is needed to compile the extensions
 COPY --from=eclipse-temurin:17-jdk /opt/java/openjdk /opt/jdk
 COPY --from=wiremock-docker-easy-extensions_builder /builder/build/libs/wiremock-docker-easy-extensions.jar .
