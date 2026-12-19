@@ -6,8 +6,12 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "WireMock image used by the CLI run command",
-      "managerFilePatterns": ["/^src/main/kotlin/wdee/docker/DockerRunner\\.kt$/"],
+      "description": "WireMock image used by the CLI run command and the tests that assert on it",
+      "managerFilePatterns": [
+        "/^src/main/kotlin/wdee/docker/DockerRunner\\.kt$/",
+        "/^src/test/kotlin/wdee/docker/DockerRunnerTest\\.kt$/",
+        "/^src/test/kotlin/e2e/E2eJarBuild\\.kt$/"
+      ],
       "matchStrings": ["\"(?<depName>wiremock/wiremock):(?<currentValue>[^\"]+)\""],
       "datasourceTemplate": "docker"
     }
